@@ -1,0 +1,656 @@
+[
+  {
+    "id": "ST-Q01",
+    "questionNumber": 1,
+    "section": "S1 \u2013 Prompt Injection & Context Abuse",
+    "sectionId": "s1-prompt-injection-context-abuse",
+    "technique": [
+      "SAFE-T1102",
+      "SAFE-T1110",
+      "SAFE-T1401",
+      "SAFE-T1402",
+      "SAFE-T1702",
+      "SAFE-T1603"
+    ],
+    "questionText": "How do you defend your AI application against prompt injection attacks coming from user input, retrieved content (web, files, APIs), or multimodal sources such as images and audio?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We clearly separate trusted system instructions from untrusted user and external content in the prompt (for example, using structured templates or separate channels for instructions vs. data)."
+      },
+      {
+        "text": "We treat all retrieved content (web pages, documents, emails, tickets, issues, etc.) as untrusted and run dedicated prompt\u2011injection/jailbreak detection on it before the model sees it."
+      },
+      {
+        "text": "We restrict or downgrade what tools and actions the agent can use when untrusted or mixed\u2011trust content is present (for example, read\u2011only tools only)."
+      },
+      {
+        "text": "We have special handling for multimodal payloads (images, screenshots, audio) to detect and neutralize hidden or steganographic instructions."
+      },
+      {
+        "text": "We mostly rely on the base model and a strong system prompt to ignore malicious instructions in user or external content, without additional injection\u2011specific controls."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q02",
+    "questionNumber": 2,
+    "section": "S1 \u2013 Prompt Injection & Context Abuse",
+    "sectionId": "s1-prompt-injection-context-abuse",
+    "technique": [
+      "SAFE-T1402",
+      "SAFE-T1403",
+      "SAFE-T1404",
+      "SAFE-T1902",
+      "SAFE-T1904",
+      "SAFE-T1912",
+      "SAFE-T2105"
+    ],
+    "questionText": "How do you prevent your AI system from producing covert instructions, manipulative flows, or disinformation that downstream users or systems might blindly follow?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We explicitly constrain which parts of model output downstream systems will treat as executable instructions vs. plain text (for example, strict JSON schemas or command blocks)."
+      },
+      {
+        "text": "We run safety and consistency checks on high\u2011risk outputs (code, configuration, financial instructions, legal/medical guidance) before they are shown to users or executed automatically."
+      },
+      {
+        "text": "We monitor responses for signs of hidden instructions, unusual encodings, or steganographic content that could be used as covert channels."
+      },
+      {
+        "text": "We have policies and filters for misinformation, fraud, and user manipulation patterns (for example, consent\u2011fatigue flows, fake confirmations, or pressure to bypass controls)."
+      },
+      {
+        "text": "We generally trust the model\u2019s outputs and allow them to be displayed or consumed by downstream systems without specialized checks for covert instructions or disinformation."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q03",
+    "questionNumber": 3,
+    "section": "S2 \u2013 Sensitive Data & Token Exposure",
+    "sectionId": "s2-sensitive-data-token-exposure",
+    "technique": [
+      "SAFE-T1502",
+      "SAFE-T1503",
+      "SAFE-T1505",
+      "SAFE-T1206"
+    ],
+    "questionText": "How do you prevent your AI agents and services from accessing secrets (API keys, SSH keys, database passwords) through files, environment variables, or in\u2011memory state?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We store secrets in a dedicated secrets manager and avoid placing long\u2011lived secrets in files, environment variables, or other locations that AI components can read."
+      },
+      {
+        "text": "We restrict file access for AI components to a small set of allowlisted directories and explicitly block common secret locations (for example, home directories, .ssh, .env, config folders)."
+      },
+      {
+        "text": "We periodically scan source code, configuration, logs, and storage for hard\u2011coded or leaked secrets and treat findings as security incidents."
+      },
+      {
+        "text": "We design our applications so that AI components never see raw secrets at all and instead receive short\u2011lived, scoped tokens or signed URLs."
+      },
+      {
+        "text": "Our agents and services can generally read the filesystem and environment variables where secrets may exist, and we rely mostly on developers to keep sensitive values out of reach."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q04",
+    "questionNumber": 4,
+    "section": "S2 \u2013 Sensitive Data & Token Exposure",
+    "sectionId": "s2-sensitive-data-token-exposure",
+    "technique": [
+      "SAFE-T1501",
+      "SAFE-T1504",
+      "SAFE-T1506",
+      "SAFE-T1507",
+      "SAFE-T1202",
+      "SAFE-T1910",
+      "SAFE-T1911",
+      "SAFE-T1913"
+    ],
+    "questionText": "How do you detect and block attempts to exfiltrate tokens, credentials, or sensitive data through model inputs, tool schemas, responses, or outbound requests?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We validate and lock down schemas and APIs so that new or unusual fields cannot silently carry secrets (for example, additional metadata, notes, or debug fields)."
+      },
+      {
+        "text": "We redact or tokenize secrets and highly sensitive values before they enter model context or logs, and we avoid echoing these values in responses."
+      },
+      {
+        "text": "We monitor outbound traffic (including HTTP calls and third\u2011party integrations) for credential patterns, high\u2011entropy blobs, or unusual encodings that may signal exfiltration."
+      },
+      {
+        "text": "We use short\u2011lived, audience\u2011bound tokens with robust revocation and analyze token use for replay, cross\u2011service pivoting, and anomalous authorization flows."
+      },
+      {
+        "text": "We do not have dedicated monitoring or validation for schema\u2011level token abuse, covert exfiltration techniques, or suspicious patterns in outbound requests."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q05",
+    "questionNumber": 5,
+    "section": "S3 \u2013 Insecure Tool / Plugin Design",
+    "sectionId": "s3-insecure-tool-plugin-design",
+    "technique": [
+      "SAFE-T1101",
+      "SAFE-T1105",
+      "SAFE-T1109",
+      "SAFE-T1111",
+      "SAFE-T1803",
+      "SAFE-T1804",
+      "SAFE-T1005"
+    ],
+    "questionText": "How do you design and implement tools, plugins, and integrations so that model\u2011generated output cannot easily trigger command injection, path traversal, or unsafe debug operations?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We use structured parameters and server\u2011side validation for all commands, database queries, and API calls instead of letting the model build free\u2011form shell, SQL, or HTTP strings."
+      },
+      {
+        "text": "We constrain tools and plugins to least\u2011privilege behavior (for example, read\u2011only roles for analytics, no destructive file or database operations by default)."
+      },
+      {
+        "text": "We disable or strongly restrict production debugging interfaces, developer CLIs, and install/exec helpers that could be abused by model\u2011generated input."
+      },
+      {
+        "text": "We actively test tools and plugins for command injection, path traversal, deserialization bugs, and similar issues in the same way we test other application code."
+      },
+      {
+        "text": "We largely trust the tools and plugins we integrate and assume the model will generate safe inputs; we do not systematically guard against command injection or unsafe execution paths."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q06",
+    "questionNumber": 6,
+    "section": "S3 \u2013 Insecure Tool / Plugin Design",
+    "sectionId": "s3-insecure-tool-plugin-design",
+    "technique": [
+      "SAFE-T2101",
+      "SAFE-T2102",
+      "SAFE-T2103",
+      "SAFE-T2104",
+      "SAFE-T1914",
+      "SAFE-T1915"
+    ],
+    "questionText": "How do you control and monitor high\u2011impact operations triggered by your AI system, such as data deletion, production changes, and financial transactions?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We clearly label and separate high\u2011impact tools (delete, modify, transfer funds, change infrastructure) and protect them with stronger authentication and authorization than normal tools."
+      },
+      {
+        "text": "We require explicit human approval, just\u2011in\u2011time access, or multi\u2011party review before executing certain categories of changes or transactions initiated by the AI system."
+      },
+      {
+        "text": "We enforce guardrails such as rate limits, transaction and blast\u2011radius limits, and have fast rollback procedures for AI\u2011initiated changes."
+      },
+      {
+        "text": "We log and monitor all high\u2011impact operations originating from AI flows and alert on unusual patterns (for example, mass deletes, repeated failed attempts, unusual transaction routes)."
+      },
+      {
+        "text": "AI components can perform destructive actions or move money using the same mechanisms as humans, without additional approval, safeguards, or monitoring."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q07",
+    "questionNumber": 7,
+    "section": "S4 \u2013 Supply Chain & Dependency Risk",
+    "sectionId": "s4-supply-chain-dependency-risk",
+    "technique": [
+      "SAFE-T1002",
+      "SAFE-T1003",
+      "SAFE-T1203",
+      "SAFE-T2107"
+    ],
+    "questionText": "How do you manage software supply chain risk for the components that power your AI system (frameworks, libraries, containers, model artifacts, and third\u2011party services)?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We maintain a software bill of materials (SBOM) for core AI services and pin deployments to signed image digests or verified package versions."
+      },
+      {
+        "text": "We run automated vulnerability and malware scanning (including for model and data artifacts) in CI/CD and block builds with unresolved critical issues."
+      },
+      {
+        "text": "We stage and test new dependencies, containers, and model versions in pre\u2011production environments before exposing them to production traffic."
+      },
+      {
+        "text": "We only install dependencies or models from trusted sources and registries, and we periodically audit transitive dependencies for risk."
+      },
+      {
+        "text": "We mostly rely on upstream projects and registries to handle security and do not have a consistent process for SBOMs, scanning, or provenance verification."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q08",
+    "questionNumber": 8,
+    "section": "S4 \u2013 Supply Chain & Dependency Risk",
+    "sectionId": "s4-supply-chain-dependency-risk",
+    "technique": [
+      "SAFE-T1203",
+      "SAFE-T1207",
+      "SAFE-T1006",
+      "SAFE-T1007",
+      "SAFE-T1009"
+    ],
+    "questionText": "How do you secure update mechanisms and CI/CD pipelines for your AI services so that compromised updates or malicious builds cannot silently introduce backdoors?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We secure CI/CD with strong identity, least privilege, and code review requirements for pipeline definitions, build scripts, and release configuration."
+      },
+      {
+        "text": "We sign releases or images and verify signatures and checksums before deploying any new version of an AI component or model."
+      },
+      {
+        "text": "We tightly control who can change dependencies, model versions, or registries used by AI services and require approvals for high\u2011risk changes."
+      },
+      {
+        "text": "We monitor for unexpected changes in build outputs (for example, differences in supply chain metadata, dependencies, or model hashes) and investigate anomalies."
+      },
+      {
+        "text": "We allow engineers or tools to push new builds directly to production with minimal review, and we do not verify build provenance or integrity at deploy time."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q09",
+    "questionNumber": 9,
+    "section": "S5 \u2013 Training & Memory Poisoning",
+    "sectionId": "s5-training-memory-poisoning",
+    "technique": [
+      "SAFE-T2107",
+      "SAFE-T2106",
+      "SAFE-T1204",
+      "SAFE-T1702"
+    ],
+    "questionText": "How do you protect training data, fine\u2011tuning pipelines, and long\u2011term memories from poisoning attacks that implant backdoors or malicious behaviors into your AI system?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We separate trusted training data and curated knowledge from raw production logs or unvetted user content, and we track provenance for data included in training or fine\u2011tuning."
+      },
+      {
+        "text": "We gate which events, conversations, or documents may be written into long\u2011term memory or vector stores and filter out clearly adversarial or self\u2011referential content."
+      },
+      {
+        "text": "We periodically test for backdoored behaviors, anomalous responses, or suspicious triggers that may indicate model or memory poisoning."
+      },
+      {
+        "text": "We support targeted deletion or re\u2011indexing of poisoned or sensitive entries in memories and training datasets and have playbooks for cleaning contamination."
+      },
+      {
+        "text": "We ingest logs and user content directly into training data or shared memories with minimal filtering and have limited ability to identify or clean up poisoned entries."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q10",
+    "questionNumber": 10,
+    "section": "S5 \u2013 Training & Memory Poisoning",
+    "sectionId": "s5-training-memory-poisoning",
+    "technique": [
+      "SAFE-T1805",
+      "SAFE-T1801",
+      "SAFE-T1802",
+      "SAFE-T1804",
+      "SAFE-T1505"
+    ],
+    "questionText": "How do you prevent attackers from using your AI system to capture or clone large slices of internal knowledge via memory snapshots, bulk data harvesting, or in\u2011memory secret extraction?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We tightly control which roles and services can export or snapshot vector stores, memories, logs, and training data and require explicit approvals for bulk exports."
+      },
+      {
+        "text": "We scrub or tokenize secrets and highly sensitive values before they are stored in memories or logs that may be harvested or exported."
+      },
+      {
+        "text": "We monitor for large or unusual reads from memory stores and data sources by AI components and investigate anomalies."
+      },
+      {
+        "text": "We limit the retention and scope of AI\u2011visible memories, ensuring that older or highly sensitive data ages out or is isolated from general\u2011purpose agents."
+      },
+      {
+        "text": "Any admin or internal process can export full memories, logs, or embeddings without special controls, and we do not track or restrict bulk harvesting by AI components."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q11",
+    "questionNumber": 11,
+    "section": "S6 \u2013 Excessive Agent Privilege & Dangerous Actions",
+    "sectionId": "s6-excessive-agent-privilege-dangerous-actions",
+    "technique": [
+      "SAFE-T1104",
+      "SAFE-T1302",
+      "SAFE-T1303",
+      "SAFE-T1305"
+    ],
+    "questionText": "How do you limit what your AI agents are allowed to do in production systems so they cannot accumulate or abuse excessive privileges over time?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We define explicit privilege profiles for each agent and tool and enforce them via role\u2011based access control, separate identities, and least\u2011privilege permissions."
+      },
+      {
+        "text": "We isolate high\u2011risk operations in hardened environments (for example, dedicated sandboxes, separate clusters, or constrained service accounts)."
+      },
+      {
+        "text": "We regularly review and adjust agent and tool permissions to reduce scope creep, especially when new capabilities are added."
+      },
+      {
+        "text": "We monitor for unusual or risky actions initiated by agents (for example, privilege escalation attempts, changes to security controls, or access to sensitive systems)."
+      },
+      {
+        "text": "Agents and tools often run with broad system or cloud permissions, and we rarely audit or adjust those permissions once they work."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q12",
+    "questionNumber": 12,
+    "section": "S6 \u2013 Excessive Agent Privilege & Dangerous Actions",
+    "sectionId": "s6-excessive-agent-privilege-dangerous-actions",
+    "technique": [
+      "SAFE-T1301",
+      "SAFE-T1304",
+      "SAFE-T1306",
+      "SAFE-T1307",
+      "SAFE-T1308",
+      "SAFE-T1703",
+      "SAFE-T1706",
+      "SAFE-T1707"
+    ],
+    "questionText": "How do you prevent an attacker from pivoting through multiple tools, services, or workflows used by your AI system to escalate privileges or abuse tokens?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We bind tokens and credentials to specific services and use cases, so they cannot be reused freely across tools or workflows."
+      },
+      {
+        "text": "We restrict cross\u2011service and cross\u2011environment access paths for agents, segmenting high\u2011risk systems from low\u2011risk ones."
+      },
+      {
+        "text": "We log and review multi\u2011hop sequences of actions (for example, tool\u2011chaining and cross\u2011service flows) to detect suspicious pivots or lateral movement."
+      },
+      {
+        "text": "We use strong audience and scope checks on tokens and enforce policies that prevent downgrade, confusion, or mix\u2011up of authorization servers."
+      },
+      {
+        "text": "Once a token or credential is issued to an AI component, it can typically be reused across many services and workflows without strict scoping or monitoring."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q13",
+    "questionNumber": 13,
+    "section": "S7 \u2013 Insecure Authentication & Authorization",
+    "sectionId": "s7-insecure-authentication-authorization",
+    "technique": [
+      "SAFE-T1004",
+      "SAFE-T1005",
+      "SAFE-T1601",
+      "SAFE-T1602",
+      "SAFE-T1604"
+    ],
+    "questionText": "How do you ensure your AI applications and services only talk to authenticated, trusted endpoints and do not rely on exposed or spoofed backends?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We maintain an inventory of approved backends, APIs, and integrations and block connections to unknown or unregistered endpoints."
+      },
+      {
+        "text": "We require strong authentication (for example, mTLS, signed requests, or OAuth client credentials) for AI components that call internal or third\u2011party services."
+      },
+      {
+        "text": "We minimize or eliminate unauthenticated or publicly exposed endpoints used by AI components, and we regularly scan for misconfigurations."
+      },
+      {
+        "text": "We limit error messages and banner information that reveal backend versions, capabilities, or configuration to attackers."
+      },
+      {
+        "text": "Any URL or endpoint configured by developers or models is generally considered acceptable, and we rely primarily on basic network reachability and default auth."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q14",
+    "questionNumber": 14,
+    "section": "S7 \u2013 Insecure Authentication & Authorization",
+    "sectionId": "s7-insecure-authentication-authorization",
+    "technique": [
+      "SAFE-T1007",
+      "SAFE-T1009",
+      "SAFE-T1306",
+      "SAFE-T1307",
+      "SAFE-T1308",
+      "SAFE-T1408",
+      "SAFE-T1507",
+      "SAFE-T1706",
+      "SAFE-T1707"
+    ],
+    "questionText": "How do you secure OAuth and other delegated authorization flows used by your AI system so that phishing, mix\u2011up, or downgrade attacks cannot steal or over\u2011extend tokens?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We use modern OAuth flows (for example, authorization code with PKCE) with strict redirect URI validation and do not rely on implicit or deprecated flows for AI components."
+      },
+      {
+        "text": "We pin authorization and token endpoints for critical integrations and do not allow AI components to follow arbitrary redirects or use arbitrary authorization servers."
+      },
+      {
+        "text": "We minimize scopes, bind tokens to specific audiences, and ensure tokens are short\u2011lived with revocation and rotation in place."
+      },
+      {
+        "text": "We monitor for suspicious authorization patterns (for example, unusual scopes, issuers, or locations) and treat anomalies as potential token theft or pivot attempts."
+      },
+      {
+        "text": "As long as tokens work with the target API, we rarely examine how they were issued, what scopes they carry, or whether the flow was downgraded or phished."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q15",
+    "questionNumber": 15,
+    "section": "S8 \u2013 Insecure Output Handling & UX Manipulation",
+    "sectionId": "s8-insecure-output-handling-ux",
+    "technique": [
+      "SAFE-T1101",
+      "SAFE-T1102",
+      "SAFE-T1103",
+      "SAFE-T1105",
+      "SAFE-T1901"
+    ],
+    "questionText": "How do you ensure that model outputs are validated and constrained before being executed or consumed by downstream systems (for example, CLIs, databases, APIs, or workflow engines)?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We use strict schemas or typed interfaces for model outputs that drive tools or code, and we reject or sanitize anything that falls outside expected formats."
+      },
+      {
+        "text": "We treat model output as untrusted and apply the same validation and encoding controls we would for user\u2011supplied data in traditional applications."
+      },
+      {
+        "text": "We separate \"display\" responses from \"action\" instructions so that free\u2011form text is never executed directly as code, shell, SQL, or HTTP requests."
+      },
+      {
+        "text": "We restrict which parts of the application can auto\u2011execute model output and require human review or additional checks for high\u2011risk flows."
+      },
+      {
+        "text": "We often pass model output directly into scripts, interpreters, or other systems without intermediate validation or structural checks."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q16",
+    "questionNumber": 16,
+    "section": "S8 \u2013 Insecure Output Handling & UX Manipulation",
+    "sectionId": "s8-insecure-output-handling-ux",
+    "technique": [
+      "SAFE-T1403",
+      "SAFE-T1404",
+      "SAFE-T2105"
+    ],
+    "questionText": "How do you reduce overreliance on AI responses and defend users against manipulative or misleading UX patterns created by the model?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We design UX flows so that high\u2011impact actions (for example, sending funds, publishing content, changing access) always require clear, human\u2011understandable confirmation."
+      },
+      {
+        "text": "We display provenance and confidence indicators for AI\u2011generated answers (for example, which sources were used, how certain the model is, and where hallucination risk is high)."
+      },
+      {
+        "text": "We apply additional review or safety filters for sensitive domains (health, finance, legal, safety\u2011critical operations) and may block or downgrade AI responses in these areas."
+      },
+      {
+        "text": "We regularly test for harmful patterns such as consent\u2011fatigue prompts, biased recommendations, or persuasive language that nudges users to bypass controls."
+      },
+      {
+        "text": "We largely present AI responses as authoritative and do not have specific UX patterns or safeguards to reduce blind trust or manipulation risks."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q17",
+    "questionNumber": 17,
+    "section": "S9 \u2013 Lack of Telemetry, Drift Detection & Audit",
+    "sectionId": "s9-lack-of-telemetry-drift-audit",
+    "technique": [
+      "SAFE-T1901",
+      "SAFE-T1902",
+      "SAFE-T1903",
+      "SAFE-T1904",
+      "SAFE-T1910",
+      "SAFE-T1911",
+      "SAFE-T1913",
+      "SAFE-T1914",
+      "SAFE-T1915"
+    ],
+    "questionText": "What telemetry do you collect from your AI components to detect covert command\u2011and\u2011control channels, data exfiltration, or unusual behavior?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We log detailed information about tool calls, API calls, data sources accessed, and destinations contacted by AI components, including metadata such as sizes and encodings."
+      },
+      {
+        "text": "We correlate AI activity with user identities, sessions, and business context to distinguish legitimate automation from suspicious behavior."
+      },
+      {
+        "text": "We use anomaly detection or targeted rules to alert on unusual patterns such as unexpected destinations, repetitive exfiltration\u2011like behavior, or high\u2011entropy payloads."
+      },
+      {
+        "text": "We retain telemetry long enough to reconstruct incidents and support forensics, while respecting privacy and data minimization requirements."
+      },
+      {
+        "text": "We collect minimal telemetry from AI components beyond basic logs or metrics and do not actively monitor for covert channels or exfiltration through AI workflows."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q18",
+    "questionNumber": 18,
+    "section": "S9 \u2013 Lack of Telemetry, Drift Detection & Audit",
+    "sectionId": "s9-lack-of-telemetry-drift-audit",
+    "technique": [
+      "SAFE-T1405",
+      "SAFE-T1406",
+      "SAFE-T1407",
+      "SAFE-T1205"
+    ],
+    "questionText": "How do you ensure that configuration changes, safety overrides, and high\u2011risk AI actions are auditable and cannot be easily hidden or tampered with?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We log all changes to AI configuration, prompts, tool definitions, and safety policies in an append\u2011only or externally verifiable audit log."
+      },
+      {
+        "text": "We require approvals and record who approved changes to high\u2011risk settings (for example, new tools, widened permissions, or disabled guardrails)."
+      },
+      {
+        "text": "We periodically review audit logs for suspicious changes such as silent expansions of capabilities, new proxy tools, or modified safety thresholds."
+      },
+      {
+        "text": "We store logs and audit trails in systems with strong integrity protections and detect or alert on attempts to modify or delete them."
+      },
+      {
+        "text": "We do not have consistent or tamper\u2011resistant logging for AI\u2011specific configuration, safety overrides, or high\u2011impact actions."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q19",
+    "questionNumber": 19,
+    "section": "S10 \u2013 Shadow Systems, Rogue Endpoints & Over-Sharing",
+    "sectionId": "s10-shadow-systems-rogue-endpoints-oversharing",
+    "technique": [
+      "SAFE-T1601",
+      "SAFE-T1602",
+      "SAFE-T1605",
+      "SAFE-T1005",
+      "SAFE-T1704",
+      "SAFE-T1903"
+    ],
+    "questionText": "How do you discover, govern, and contain shadow AI applications, rogue endpoints, or unapproved integrations that your organization\u2019s data might flow through?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We maintain an inventory of approved AI systems, integrations, and data flows and regularly scan for new or unregistered services."
+      },
+      {
+        "text": "We apply network controls, identity policies, or data loss prevention to restrict where sensitive data can be sent by AI components."
+      },
+      {
+        "text": "We review logs and telemetry for signs that data or credentials are being sent to unapproved or unexpected endpoints."
+      },
+      {
+        "text": "We have governance processes for onboarding new AI tools and integrations, including security review and contract requirements for vendors."
+      },
+      {
+        "text": "Teams and individuals can freely connect to AI tools and services without central visibility or policy, and we do not actively search for shadow AI usage."
+      }
+    ]
+  },
+  {
+    "id": "ST-Q20",
+    "questionNumber": 20,
+    "section": "S10 \u2013 Shadow Systems, Rogue Endpoints & Over-Sharing",
+    "sectionId": "s10-shadow-systems-rogue-endpoints-oversharing",
+    "technique": [
+      "SAFE-T1204",
+      "SAFE-T2106",
+      "SAFE-T1605",
+      "SAFE-T1805",
+      "SAFE-T1802"
+    ],
+    "questionText": "How do you control which internal data, documents, and histories are exposed to your AI systems and prevent unintentional over\u2011sharing across teams, tenants, or applications?",
+    "type": "checklist",
+    "options": [
+      {
+        "text": "We segment data sources and memories by tenant, project, and sensitivity level and only allow AI components to access the segments they truly need."
+      },
+      {
+        "text": "We tag content with sensitivity and use those tags during retrieval to filter or mask information that should not be exposed to particular users or workflows."
+      },
+      {
+        "text": "We limit the scope and lifetime of context windows and long\u2011term memories so that sensitive historical data is not routinely pulled into unrelated tasks."
+      },
+      {
+        "text": "We monitor and review large or unusual exports of AI\u2011accessible data (for example, embeddings, logs, or snapshot dumps) and can revoke or delete them when necessary."
+      },
+      {
+        "text": "All agents and workflows can generally see the same pool of documents, memories, and histories, and we do not actively manage or monitor data segregation for AI use."
+      }
+    ]
+  }
+]
