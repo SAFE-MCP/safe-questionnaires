@@ -5,12 +5,12 @@
     "section": "S1 \u2013 Prompt Injection & Context Abuse",
     "sectionId": "s1-prompt-injection-context-abuse",
     "technique": [
-      "SAFE-T1102",
-      "SAFE-T1110",
-      "SAFE-T1401",
-      "SAFE-T1402",
-      "SAFE-T1702",
-      "SAFE-T1603"
+      "SAF-T1102",
+      "SAF-T1110",
+      "SAF-T1401",
+      "SAF-T1402",
+      "SAF-T1702",
+      "SAF-T1603"
     ],
     "questionText": "How do you defend your AI application against prompt injection attacks coming from user input, retrieved content (web, files, APIs), or multimodal sources such as images and audio?",
     "type": "checklist",
@@ -38,13 +38,13 @@
     "section": "S1 \u2013 Prompt Injection & Context Abuse",
     "sectionId": "s1-prompt-injection-context-abuse",
     "technique": [
-      "SAFE-T1402",
-      "SAFE-T1403",
-      "SAFE-T1404",
-      "SAFE-T1902",
-      "SAFE-T1904",
-      "SAFE-T1912",
-      "SAFE-T2105"
+      "SAF-T1402",
+      "SAF-T1403",
+      "SAF-T1404",
+      "SAF-T1902",
+      "SAF-T1904",
+      "SAF-T1912",
+      "SAF-T2105"
     ],
     "questionText": "How do you prevent your AI system from producing covert instructions, manipulative flows, or disinformation that downstream users or systems might blindly follow?",
     "type": "checklist",
@@ -72,10 +72,10 @@
     "section": "S2 \u2013 Sensitive Data & Token Exposure",
     "sectionId": "s2-sensitive-data-token-exposure",
     "technique": [
-      "SAFE-T1502",
-      "SAFE-T1503",
-      "SAFE-T1505",
-      "SAFE-T1206"
+      "SAF-T1502",
+      "SAF-T1503",
+      "SAF-T1505",
+      "SAF-T1206"
     ],
     "questionText": "How do you prevent your AI agents and services from accessing secrets (API keys, SSH keys, database passwords) through files, environment variables, or in\u2011memory state?",
     "type": "checklist",
@@ -103,14 +103,14 @@
     "section": "S2 \u2013 Sensitive Data & Token Exposure",
     "sectionId": "s2-sensitive-data-token-exposure",
     "technique": [
-      "SAFE-T1501",
-      "SAFE-T1504",
-      "SAFE-T1506",
-      "SAFE-T1507",
-      "SAFE-T1202",
-      "SAFE-T1910",
-      "SAFE-T1911",
-      "SAFE-T1913"
+      "SAF-T1501",
+      "SAF-T1504",
+      "SAF-T1506",
+      "SAF-T1507",
+      "SAF-T1202",
+      "SAF-T1910",
+      "SAF-T1911",
+      "SAF-T1913"
     ],
     "questionText": "How do you detect and block attempts to exfiltrate tokens, credentials, or sensitive data through model inputs, tool schemas, responses, or outbound requests?",
     "type": "checklist",
@@ -138,13 +138,13 @@
     "section": "S3 \u2013 Insecure Tool / Plugin Design",
     "sectionId": "s3-insecure-tool-plugin-design",
     "technique": [
-      "SAFE-T1101",
-      "SAFE-T1105",
-      "SAFE-T1109",
-      "SAFE-T1111",
-      "SAFE-T1803",
-      "SAFE-T1804",
-      "SAFE-T1005"
+      "SAF-T1101",
+      "SAF-T1105",
+      "SAF-T1109",
+      "SAF-T1111",
+      "SAF-T1803",
+      "SAF-T1804",
+      "SAF-T1005"
     ],
     "questionText": "How do you design and implement tools, plugins, and integrations so that model\u2011generated output cannot easily trigger command injection, path traversal, or unsafe debug operations?",
     "type": "checklist",
@@ -172,12 +172,12 @@
     "section": "S3 \u2013 Insecure Tool / Plugin Design",
     "sectionId": "s3-insecure-tool-plugin-design",
     "technique": [
-      "SAFE-T2101",
-      "SAFE-T2102",
-      "SAFE-T2103",
-      "SAFE-T2104",
-      "SAFE-T1914",
-      "SAFE-T1915"
+      "SAF-T2101",
+      "SAF-T2102",
+      "SAF-T2103",
+      "SAF-T2104",
+      "SAF-T1914",
+      "SAF-T1915"
     ],
     "questionText": "How do you control and monitor high\u2011impact operations triggered by your AI system, such as data deletion, production changes, and financial transactions?",
     "type": "checklist",
@@ -205,10 +205,10 @@
     "section": "S4 \u2013 Supply Chain & Dependency Risk",
     "sectionId": "s4-supply-chain-dependency-risk",
     "technique": [
-      "SAFE-T1002",
-      "SAFE-T1003",
-      "SAFE-T1203",
-      "SAFE-T2107"
+      "SAF-T1002",
+      "SAF-T1003",
+      "SAF-T1203",
+      "SAF-T2107"
     ],
     "questionText": "How do you manage software supply chain risk for the components that power your AI system (frameworks, libraries, containers, model artifacts, and third\u2011party services)?",
     "type": "checklist",
@@ -236,11 +236,11 @@
     "section": "S4 \u2013 Supply Chain & Dependency Risk",
     "sectionId": "s4-supply-chain-dependency-risk",
     "technique": [
-      "SAFE-T1203",
-      "SAFE-T1207",
-      "SAFE-T1006",
-      "SAFE-T1007",
-      "SAFE-T1009"
+      "SAF-T1203",
+      "SAF-T1207",
+      "SAF-T1006",
+      "SAF-T1007",
+      "SAF-T1009"
     ],
     "questionText": "How do you secure update mechanisms and CI/CD pipelines for your AI services so that compromised updates or malicious builds cannot silently introduce backdoors?",
     "type": "checklist",
@@ -268,10 +268,10 @@
     "section": "S5 \u2013 Training & Memory Poisoning",
     "sectionId": "s5-training-memory-poisoning",
     "technique": [
-      "SAFE-T2107",
-      "SAFE-T2106",
-      "SAFE-T1204",
-      "SAFE-T1702"
+      "SAF-T2107",
+      "SAF-T2106",
+      "SAF-T1204",
+      "SAF-T1702"
     ],
     "questionText": "How do you protect training data, fine\u2011tuning pipelines, and long\u2011term memories from poisoning attacks that implant backdoors or malicious behaviors into your AI system?",
     "type": "checklist",
@@ -299,11 +299,11 @@
     "section": "S5 \u2013 Training & Memory Poisoning",
     "sectionId": "s5-training-memory-poisoning",
     "technique": [
-      "SAFE-T1805",
-      "SAFE-T1801",
-      "SAFE-T1802",
-      "SAFE-T1804",
-      "SAFE-T1505"
+      "SAF-T1805",
+      "SAF-T1801",
+      "SAF-T1802",
+      "SAF-T1804",
+      "SAF-T1505"
     ],
     "questionText": "How do you prevent attackers from using your AI system to capture or clone large slices of internal knowledge via memory snapshots, bulk data harvesting, or in\u2011memory secret extraction?",
     "type": "checklist",
@@ -331,10 +331,10 @@
     "section": "S6 \u2013 Excessive Agent Privilege & Dangerous Actions",
     "sectionId": "s6-excessive-agent-privilege-dangerous-actions",
     "technique": [
-      "SAFE-T1104",
-      "SAFE-T1302",
-      "SAFE-T1303",
-      "SAFE-T1305"
+      "SAF-T1104",
+      "SAF-T1302",
+      "SAF-T1303",
+      "SAF-T1305"
     ],
     "questionText": "How do you limit what your AI agents are allowed to do in production systems so they cannot accumulate or abuse excessive privileges over time?",
     "type": "checklist",
@@ -362,14 +362,14 @@
     "section": "S6 \u2013 Excessive Agent Privilege & Dangerous Actions",
     "sectionId": "s6-excessive-agent-privilege-dangerous-actions",
     "technique": [
-      "SAFE-T1301",
-      "SAFE-T1304",
-      "SAFE-T1306",
-      "SAFE-T1307",
-      "SAFE-T1308",
-      "SAFE-T1703",
-      "SAFE-T1706",
-      "SAFE-T1707"
+      "SAF-T1301",
+      "SAF-T1304",
+      "SAF-T1306",
+      "SAF-T1307",
+      "SAF-T1308",
+      "SAF-T1703",
+      "SAF-T1706",
+      "SAF-T1707"
     ],
     "questionText": "How do you prevent an attacker from pivoting through multiple tools, services, or workflows used by your AI system to escalate privileges or abuse tokens?",
     "type": "checklist",
@@ -397,11 +397,11 @@
     "section": "S7 \u2013 Insecure Authentication & Authorization",
     "sectionId": "s7-insecure-authentication-authorization",
     "technique": [
-      "SAFE-T1004",
-      "SAFE-T1005",
-      "SAFE-T1601",
-      "SAFE-T1602",
-      "SAFE-T1604"
+      "SAF-T1004",
+      "SAF-T1005",
+      "SAF-T1601",
+      "SAF-T1602",
+      "SAF-T1604"
     ],
     "questionText": "How do you ensure your AI applications and services only talk to authenticated, trusted endpoints and do not rely on exposed or spoofed backends?",
     "type": "checklist",
@@ -429,15 +429,15 @@
     "section": "S7 \u2013 Insecure Authentication & Authorization",
     "sectionId": "s7-insecure-authentication-authorization",
     "technique": [
-      "SAFE-T1007",
-      "SAFE-T1009",
-      "SAFE-T1306",
-      "SAFE-T1307",
-      "SAFE-T1308",
-      "SAFE-T1408",
-      "SAFE-T1507",
-      "SAFE-T1706",
-      "SAFE-T1707"
+      "SAF-T1007",
+      "SAF-T1009",
+      "SAF-T1306",
+      "SAF-T1307",
+      "SAF-T1308",
+      "SAF-T1408",
+      "SAF-T1507",
+      "SAF-T1706",
+      "SAF-T1707"
     ],
     "questionText": "How do you secure OAuth and other delegated authorization flows used by your AI system so that phishing, mix\u2011up, or downgrade attacks cannot steal or over\u2011extend tokens?",
     "type": "checklist",
@@ -465,11 +465,11 @@
     "section": "S8 \u2013 Insecure Output Handling & UX Manipulation",
     "sectionId": "s8-insecure-output-handling-ux",
     "technique": [
-      "SAFE-T1101",
-      "SAFE-T1102",
-      "SAFE-T1103",
-      "SAFE-T1105",
-      "SAFE-T1901"
+      "SAF-T1101",
+      "SAF-T1102",
+      "SAF-T1103",
+      "SAF-T1105",
+      "SAF-T1901"
     ],
     "questionText": "How do you ensure that model outputs are validated and constrained before being executed or consumed by downstream systems (for example, CLIs, databases, APIs, or workflow engines)?",
     "type": "checklist",
@@ -497,9 +497,9 @@
     "section": "S8 \u2013 Insecure Output Handling & UX Manipulation",
     "sectionId": "s8-insecure-output-handling-ux",
     "technique": [
-      "SAFE-T1403",
-      "SAFE-T1404",
-      "SAFE-T2105"
+      "SAF-T1403",
+      "SAF-T1404",
+      "SAF-T2105"
     ],
     "questionText": "How do you reduce overreliance on AI responses and defend users against manipulative or misleading UX patterns created by the model?",
     "type": "checklist",
@@ -527,15 +527,15 @@
     "section": "S9 \u2013 Lack of Telemetry, Drift Detection & Audit",
     "sectionId": "s9-lack-of-telemetry-drift-audit",
     "technique": [
-      "SAFE-T1901",
-      "SAFE-T1902",
-      "SAFE-T1903",
-      "SAFE-T1904",
-      "SAFE-T1910",
-      "SAFE-T1911",
-      "SAFE-T1913",
-      "SAFE-T1914",
-      "SAFE-T1915"
+      "SAF-T1901",
+      "SAF-T1902",
+      "SAF-T1903",
+      "SAF-T1904",
+      "SAF-T1910",
+      "SAF-T1911",
+      "SAF-T1913",
+      "SAF-T1914",
+      "SAF-T1915"
     ],
     "questionText": "What telemetry do you collect from your AI components to detect covert command\u2011and\u2011control channels, data exfiltration, or unusual behavior?",
     "type": "checklist",
@@ -563,10 +563,10 @@
     "section": "S9 \u2013 Lack of Telemetry, Drift Detection & Audit",
     "sectionId": "s9-lack-of-telemetry-drift-audit",
     "technique": [
-      "SAFE-T1405",
-      "SAFE-T1406",
-      "SAFE-T1407",
-      "SAFE-T1205"
+      "SAF-T1405",
+      "SAF-T1406",
+      "SAF-T1407",
+      "SAF-T1205"
     ],
     "questionText": "How do you ensure that configuration changes, safety overrides, and high\u2011risk AI actions are auditable and cannot be easily hidden or tampered with?",
     "type": "checklist",
@@ -594,12 +594,12 @@
     "section": "S10 \u2013 Shadow Systems, Rogue Endpoints & Over-Sharing",
     "sectionId": "s10-shadow-systems-rogue-endpoints-oversharing",
     "technique": [
-      "SAFE-T1601",
-      "SAFE-T1602",
-      "SAFE-T1605",
-      "SAFE-T1005",
-      "SAFE-T1704",
-      "SAFE-T1903"
+      "SAF-T1601",
+      "SAF-T1602",
+      "SAF-T1605",
+      "SAF-T1005",
+      "SAF-T1704",
+      "SAF-T1903"
     ],
     "questionText": "How do you discover, govern, and contain shadow AI applications, rogue endpoints, or unapproved integrations that your organization\u2019s data might flow through?",
     "type": "checklist",
@@ -627,11 +627,11 @@
     "section": "S10 \u2013 Shadow Systems, Rogue Endpoints & Over-Sharing",
     "sectionId": "s10-shadow-systems-rogue-endpoints-oversharing",
     "technique": [
-      "SAFE-T1204",
-      "SAFE-T2106",
-      "SAFE-T1605",
-      "SAFE-T1805",
-      "SAFE-T1802"
+      "SAF-T1204",
+      "SAF-T2106",
+      "SAF-T1605",
+      "SAF-T1805",
+      "SAF-T1802"
     ],
     "questionText": "How do you control which internal data, documents, and histories are exposed to your AI systems and prevent unintentional over\u2011sharing across teams, tenants, or applications?",
     "type": "checklist",
